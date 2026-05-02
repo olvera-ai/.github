@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest a new capability or improvement
+title: "[feat] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. To keep Olvera AI focused, we evaluate every feature against the principle: **does this reduce noise, or add it?** Features that add complexity without measurably reducing user noise tend not to ship.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the pain point, not a proposed solution. Real-world example with concrete numbers if you have them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed solution
+      description: How you'd see this working. UI mockups, API shape sketches, or behaviour descriptions all welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches did you think about?
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which area does this affect?
+      options:
+        - olvera-api (backend)
+        - olvera-web (web frontend)
+        - olvera-plugin-spec (plugin contract)
+        - olvera-deploy (self-host)
+        - olvera-docs (docs)
+        - cross-cutting / not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy-impact
+    attributes:
+      label: Privacy impact
+      description: Tick anything this feature might touch.
+      options:
+        - label: Adds a new ingestion path or data field
+        - label: Adds a new LLM call
+        - label: Changes default visibility for items
+        - label: Changes the sensitivity classifier behaviour
+        - label: Changes the triage cap or decay defaults
+        - label: None of the above

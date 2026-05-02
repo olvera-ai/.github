@@ -1,0 +1,62 @@
+name: Plugin proposal
+description: Propose a new first-party plugin or notify us about a third-party plugin you're building
+title: "[plugin] "
+labels: ["plugin", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose a new first-party plugin (built into the Olvera AI core distribution) or to register a third-party plugin you're building (will be relevant once the marketplace opens in Phase 2).
+
+        For first-party plugin proposals: please skim the existing first-party plugins (`olvera-plugin-gmail`, `olvera-plugin-jira`, `olvera-plugin-googlechat`) to understand the contract before proposing.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Plugin kind
+      options:
+        - First-party (proposing for inclusion in the core distribution)
+        - Third-party (notifying us; you'll host)
+    validations:
+      required: true
+
+  - type: input
+    id: source-system
+    attributes:
+      label: Source system / integration target
+      placeholder: "e.g. Linear, ClickUp, Slack, Notion, custom internal tool"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why this plugin
+      description: What problem does it solve for Olvera AI users? Who's the target user?
+    validations:
+      required: true
+
+  - type: textarea
+    id: extension-points
+    attributes:
+      label: Which extension points will it use?
+      description: data_source, action, webhook_listener, or combinations? See `olvera-plugin-spec` docs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: auth
+    attributes:
+      label: Authentication
+      description: OAuth2? API key? Other? What scopes are required?
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacy-considerations
+    attributes:
+      label: Privacy considerations
+      description: |
+        What types of content does this plugin ingest? Any expected sensitivity tiers? Any sensitivity-classifier rules that should be added for this source?
+    validations:
+      required: true
