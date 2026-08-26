@@ -6,7 +6,7 @@
 
 If you believe you've found a security issue in any Olvera AI repo, please report it privately:
 
-- **Email**: `security@olvera.ai` (DNS placeholder; will be live before public alpha)
+- **Email**: `hey@olvera.ai` (a dedicated `security@` alias will replace this before public alpha)
 - **GitHub Security Advisories**: use the "Report a vulnerability" button on the affected repo's Security tab
 
 Include:
